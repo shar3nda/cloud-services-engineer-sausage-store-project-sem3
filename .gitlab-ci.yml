@@ -1,42 +1,65 @@
-# Пример stages для пайплайна
-# stages:
-#   - tests
-#   - plan
-#   - apply
-#   - terratest
-#   - ansible_deploy
-#   - destroy
-#   - build
-#   - package
-  
-  
+variables:
+  TF_ROOT: "${CI_PROJECT_DIR}/infra"
+  OPERATION:
+    description: "Select CI/CD-operation"
+    value: "terraform"
+    options:
+      - "terraform"
+      # - "ansible"
+      # - "k8s"
+stages:
+  - plan
+  # - tests
+  # - apply
+  # - terratest
+  # - ansible_deploy
+  # - destroy
+  # - build
+  # - package
+
 # Выполнение тестов checkov
 #security_scan:
 
-
 # Terraform plan для инфраструктуры
-#plan:
+before_script:
+  - cd ${TF_ROOT}
+  - echo ${AUTHORIZED_KEY} | base64 -d > ./authorized_key.json
+  - |
+    cat <<EOF > ~/.terraformrc
+    provider_installation {
+      network_mirror {
+        url     = "https://terraform-mirror.yandexcloud.net/"
+        include = ["registry.terraform.io/*/*"]
+      }
+      direct {
+        exclude = ["registry.terraform.io/*/*"]
+      }
+    }
+    EOF
 
+plan:
+  stage: plan
+  script:
+    - terraform init
+    - terraform plan
+  rules:
+    - if: $OPERATION == "terraform"
+      when: always
 
 # Создание инфраструктуры Terraform
 #apply:
 
-
 # Выполнение тестов terratest
 #terratest:
-
 
 # Деплой ansible-playbook
 #ansible-deploy:
 
-
 # Удаление инфраструктуры Terraform
 #destroy:
 
-
 # Сборка и пуш Docker-образов в DockerHub
 #build-and-push-images:
-
 
 # Упаковка и пуш Helm-чарта в Nexus
 #package-helm-chart:
