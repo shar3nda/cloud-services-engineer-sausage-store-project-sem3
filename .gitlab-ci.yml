@@ -42,7 +42,7 @@ stages:
       export TF_HTTP_LOCK_ADDRESS="${TF_HTTP_ADDRESS}/lock"
       export TF_HTTP_UNLOCK_ADDRESS="${TF_HTTP_ADDRESS}/lock"
       export TF_HTTP_USERNAME="gitlab-ci-token"
-      export TF_HTTP_PASSWORD="${CI_JOB_TOKEN}
+      export TF_HTTP_PASSWORD="${CI_JOB_TOKEN}"
 
 plan:
   stage: plan
