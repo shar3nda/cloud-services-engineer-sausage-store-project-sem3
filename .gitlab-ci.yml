@@ -22,6 +22,9 @@ stages:
 
 # Terraform plan для инфраструктуры
 .tf-setup:
+  tags:
+    - docker
+  image: hashicorp/terraform:1.17.2
   before_script:
     - cd ${TF_ROOT}
     - echo ${AUTHORIZED_KEY} | base64 -d > ./authorized_key.json
