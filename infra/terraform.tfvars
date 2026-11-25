@@ -1,0 +1,14 @@
+zone = "ru-central1-a"
+platform_id = "standard-v3"
+v4_cidr_block_dev = "10.20.0.0/16"
+v4_cidr_block_prod = "10.10.0.0/16"
+cores = 2
+memory = 4
+disk_type = "network-ssd"
+disk_size = 20
+image_family = "ubuntu-2404-lts"
+vm_dev_name = "vm-dev"
+vm_prod_name = "vm-prod"
+vpc_name = "infra-network"
+gitlab_host = "cloud-services-engineer.gitlab.students-projects.ru"
+gitlab_project_id = "211"

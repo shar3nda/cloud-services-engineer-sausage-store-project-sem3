@@ -12,9 +12,9 @@ terraform {
 
 
   backend "http" {
-    address = "https://cloud-services-engineer.gitlab.students-projects.ru/api/v4/projects/211/terraform/state/tfstate"
-    lock_address="https://cloud-services-engineer.gitlab.students-projects.ru/api/v4/projects/211/terraform/state/tfstate/lock"
-    unlock_address="https://cloud-services-engineer.gitlab.students-projects.ru/api/v4/projects/211/terraform/state/tfstate/lock"
+    address = "https://${var.gitlab_host}/api/v4/projects/${var.gitlab_project_id}/terraform/state/tfstate"
+    lock_address="https://${var.gitlab_host}/api/v4/projects/${var.gitlab_project_id}/terraform/state/tfstate/lock"
+    unlock_address="https://${var.gitlab_host}/api/v4/projects/${var.gitlab_project_id}/terraform/state/tfstate/lock"
     lock_method="POST"
     unlock_method="DELETE"
     retry_wait_min=5

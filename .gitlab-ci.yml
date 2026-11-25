@@ -21,24 +21,32 @@ stages:
 #security_scan:
 
 # Terraform plan для инфраструктуры
-before_script:
-  - cd ${TF_ROOT}
-  - echo ${AUTHORIZED_KEY} | base64 -d > ./authorized_key.json
-  - |
-    cat <<EOF > ~/.terraformrc
-    provider_installation {
-      network_mirror {
-        url     = "https://terraform-mirror.yandexcloud.net/"
-        include = ["registry.terraform.io/*/*"]
+.tf-setup:
+  before_script:
+    - cd ${TF_ROOT}
+    - echo ${AUTHORIZED_KEY} | base64 -d > ./authorized_key.json
+    - |
+      cat <<EOF > ~/.terraformrc
+      provider_installation {
+        network_mirror {
+          url     = "https://terraform-mirror.yandexcloud.net/"
+          include = ["registry.terraform.io/*/*"]
+        }
+        direct {
+          exclude = ["registry.terraform.io/*/*"]
+        }
       }
-      direct {
-        exclude = ["registry.terraform.io/*/*"]
-      }
-    }
-    EOF
+      EOF
+    - |
+      export TF_HTTP_ADDRESS="${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/terraform/state/tfstate"
+      export TF_HTTP_LOCK_ADDRESS="${TF_HTTP_ADDRESS}/lock"
+      export TF_HTTP_UNLOCK_ADDRESS="${TF_HTTP_ADDRESS}/lock"
+      export TF_HTTP_USERNAME="gitlab-ci-token"
+      export TF_HTTP_PASSWORD="${CI_JOB_TOKEN}
 
 plan:
   stage: plan
+  extends: .tf-setup
   script:
     - terraform init
     - terraform plan

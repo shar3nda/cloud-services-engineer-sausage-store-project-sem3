@@ -5,6 +5,7 @@ provider "registry.terraform.io/yandex-cloud/yandex" {
   version = "0.250.0"
   hashes = [
     "h1:VoCy6f2qDs1lEe6mXNthUGQBJl9ZDUzay8OVNlElQ7M=",
+    "h1:o6Qds4HwQRTqdFZGDlWt7YH+lxYtZi2LWwlHlL4dRcw=",
     "zh:1b29128c389cda28c56acac3356f8faba562d291686f10bed3e897a30c6ac619",
     "zh:23091a064a52ad0008868dbb8194801513a0ff67caf34f04a3c043d80160633d",
     "zh:24f5d0390b91162f0f8ea5ba6deae23c459786bbc805f8feb36455d8af563f42",
