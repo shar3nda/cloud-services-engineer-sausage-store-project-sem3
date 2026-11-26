@@ -10,10 +10,10 @@ variables:
 stages:
   - plan
   # - tests
-  # - apply
+  - apply
   # - terratest
   # - ansible_deploy
-  # - destroy
+  - destroy
   # - build
   # - package
 
@@ -46,19 +46,28 @@ stages:
       export TF_HTTP_ADDRESS="${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/terraform/state/tfstate"
       export TF_HTTP_LOCK_ADDRESS="${TF_HTTP_ADDRESS}/lock"
       export TF_HTTP_UNLOCK_ADDRESS="${TF_HTTP_ADDRESS}/lock"
+    - terraform init
 
 plan:
   stage: plan
   extends: .tf-setup
   script:
-    - terraform init
-    - terraform plan
+    - terraform plan -out=tfplan
+  artifacts:
+    paths:
+      - ${TF_ROOT}/tfplan
   rules:
     - if: $OPERATION == "terraform"
-      when: always
+      when: manual
 
-# Создание инфраструктуры Terraform
-#apply:
+apply:
+  stage: apply
+  extends: .tf-setup
+  script:
+    - terraform apply -auto-approve tfplan
+  rules:
+    - if: $OPERATION == "terraform"
+      when: manual
 
 # Выполнение тестов terratest
 #terratest:
@@ -66,8 +75,14 @@ plan:
 # Деплой ansible-playbook
 #ansible-deploy:
 
-# Удаление инфраструктуры Terraform
-#destroy:
+destroy:
+  stage: destroy
+  extends: .tf-setup
+  script:
+    - terraform destroy -auto-approve
+  rules:
+    - if: $OPERATION == "terraform"
+      when: manual
 
 # Сборка и пуш Docker-образов в DockerHub
 #build-and-push-images:
