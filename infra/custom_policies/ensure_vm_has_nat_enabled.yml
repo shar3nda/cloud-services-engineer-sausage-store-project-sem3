@@ -1,0 +1,13 @@
+metadata:
+  id: ensure_vm_has_nat_enabled
+  name: ensure_vm_has_nat_enabled
+  category: yandex
+  severity: CRITICAL
+scope:
+  provider: yandex
+definition:
+  cond_type: attribute
+  resource_types:
+    - yandex_compute_instance
+  attribute: "network_interface.*.nat"
+  operator: is_true

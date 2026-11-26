@@ -11,6 +11,7 @@ stages:
   - plan
   # - tests
   - apply
+  - checkov
   # - terratest
   # - ansible_deploy
   - destroy
@@ -80,6 +81,18 @@ destroy:
   extends: .tf-setup
   script:
     - terraform destroy -auto-approve
+  rules:
+    - if: $OPERATION == "terraform"
+      when: manual
+
+checkov:
+  stage: checkov
+  extends: .tf-setup
+  script:
+    - apk add --no-cache uv
+    - export PATH="$PATH:$HOME/.local/bin"
+    - uv tool install checkov
+    - checkov -d . --quiet --compact --output cli
   rules:
     - if: $OPERATION == "terraform"
       when: manual
