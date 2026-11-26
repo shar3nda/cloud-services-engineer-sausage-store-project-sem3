@@ -24,9 +24,10 @@ stages:
 .tf-setup:
   tags:
     - docker
-  image: alpine:3.24.4
+  image:
+    name: hashicorp/terraform:1.17.2
+    entrypoint: [""]
   before_script:
-    - apk add --no-cache terraform
     - cd ${TF_ROOT}
     - echo ${AUTHORIZED_KEY} | base64 -d > ./authorized_key.json
     - |
