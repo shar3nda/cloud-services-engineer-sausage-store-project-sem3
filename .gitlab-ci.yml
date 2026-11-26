@@ -24,8 +24,9 @@ stages:
 .tf-setup:
   tags:
     - docker
-  image: hashicorp/terraform:1.17.2
+  image: alpine:3.24.4
   before_script:
+    - apk add --no-cache terraform
     - cd ${TF_ROOT}
     - echo ${AUTHORIZED_KEY} | base64 -d > ./authorized_key.json
     - |
@@ -44,8 +45,6 @@ stages:
       export TF_HTTP_ADDRESS="${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/terraform/state/tfstate"
       export TF_HTTP_LOCK_ADDRESS="${TF_HTTP_ADDRESS}/lock"
       export TF_HTTP_UNLOCK_ADDRESS="${TF_HTTP_ADDRESS}/lock"
-      export TF_HTTP_USERNAME="gitlab-ci-token"
-      export TF_HTTP_PASSWORD="${CI_JOB_TOKEN}"
 
 plan:
   stage: plan
