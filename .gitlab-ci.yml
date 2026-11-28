@@ -49,6 +49,17 @@ stages:
       export TF_HTTP_UNLOCK_ADDRESS="${TF_HTTP_ADDRESS}/lock"
     - terraform init
 
+checkov:
+  stage: checkov
+  extends: .tf-setup
+  script:
+    - apk add --no-cache uv
+    - export PATH="$PATH:$HOME/.local/bin"
+    - uv tool install checkov
+    - checkov -d . --quiet --compact --output cli
+  rules:
+    - if: $OPERATION == "terraform"
+
 plan:
   stage: plan
   extends: .tf-setup
@@ -81,18 +92,6 @@ destroy:
   extends: .tf-setup
   script:
     - terraform destroy -auto-approve
-  rules:
-    - if: $OPERATION == "terraform"
-      when: manual
-
-checkov:
-  stage: checkov
-  extends: .tf-setup
-  script:
-    - apk add --no-cache uv
-    - export PATH="$PATH:$HOME/.local/bin"
-    - uv tool install checkov
-    - checkov -d . --quiet --compact --output cli
   rules:
     - if: $OPERATION == "terraform"
       when: manual
