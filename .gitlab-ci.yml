@@ -8,10 +8,10 @@ variables:
       # - "ansible"
       # - "k8s"
 stages:
+  - checkov
   - plan
   # - tests
   - apply
-  - checkov
   # - terratest
   # - ansible_deploy
   - destroy
