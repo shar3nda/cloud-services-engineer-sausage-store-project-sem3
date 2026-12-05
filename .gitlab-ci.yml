@@ -59,7 +59,7 @@ checkov:
   before_script:
     - pip3 install checkov==3.4.14
   script:
-    - checkov -d . --quiet --compact --output cli
+    - checkov -d . --quiet --skip-download --compact --output cli
   rules:
     - if: $OPERATION == "terraform"
   allow_failure: true
