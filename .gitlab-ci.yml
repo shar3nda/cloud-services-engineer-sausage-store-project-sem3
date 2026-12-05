@@ -56,8 +56,9 @@ checkov:
   image:
     name: python:3.14.10-alpine
     entrypoint: [""]
-  script:
+  before_script:
     - pip3 install checkov==3.4.14
+  script:
     - checkov -d . --quiet --compact --output cli
   rules:
     - if: $OPERATION == "terraform"
@@ -83,7 +84,25 @@ apply:
       when: manual
 
 # Выполнение тестов terratest
-#terratest:
+terratest:
+  stage: terratest
+  extends: .tf-setup
+  before_script:
+    - apk add --no-cache ca-certificates
+    - wget -qO /tmp/go.tar.gz "https://go.dev/dl/go1.27.3.linux-amd64.tar.gz"
+    - tar -C /usr/local -xzf /tmp/go.tar.gz
+    - rm /tmp/go.tar.gz
+    - export PATH=$PATH:/usr/local/go/bin
+    - cd test
+    - go mod init terratest
+    - go mod tidy
+  script:
+    - go test -v -timeout 10m
+  needs:
+    - apply
+  dependencies:
+    - apply
+  allow_failure: false
 
 # Деплой ansible-playbook
 #ansible-deploy:
