@@ -12,7 +12,7 @@ stages:
   - plan
   # - tests
   - apply
-  # - terratest
+  - terratest
   # - ansible_deploy
   - destroy
   # - build
