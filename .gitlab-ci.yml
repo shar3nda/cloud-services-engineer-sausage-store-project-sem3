@@ -56,9 +56,8 @@ checkov:
   image:
     name: python:3.14.10-alpine
     entrypoint: [""]
-  before_script:
-    - pip3 install checkov==3.4.14
   script:
+    - pip3 install checkov==3.4.14
     - checkov -d .
   rules:
     - if: $OPERATION == "terraform"
@@ -88,7 +87,7 @@ apply:
 terratest:
   stage: terratest
   extends: .tf-setup
-  before_script:
+  script:
     - apk add --no-cache ca-certificates
     - |
       wget -qO /tmp/go.tar.gz --header "JOB-TOKEN: $CI_JOB_TOKEN" \
@@ -98,7 +97,6 @@ terratest:
     - export PATH=$PATH:/usr/local/go/bin
     - cd ${TF_ROOT}/test
     - go mod download
-  script:
     - go test -v -timeout 10m
   needs:
     - apply

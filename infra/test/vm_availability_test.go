@@ -19,6 +19,8 @@ func TestVirtualMachineAvailability(t *testing.T) {
 	// Опции Terraform
 	terraformOptions := &terraform.Options{
 		TerraformDir: os.Getenv("TF_ROOT"),
+		// Переменные Terraform
+
 	}
 
 	// Инициализация и применение Terraform
