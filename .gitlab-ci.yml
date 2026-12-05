@@ -59,7 +59,7 @@ checkov:
   before_script:
     - pip3 install checkov==3.4.14
   script:
-    - checkov -d . --quiet --skip-download --compact --output cli
+    - checkov -d .
   rules:
     - if: $OPERATION == "terraform"
   allow_failure: true
@@ -94,9 +94,8 @@ terratest:
     - tar -C /usr/local -xzf /tmp/go.tar.gz
     - rm /tmp/go.tar.gz
     - export PATH=$PATH:/usr/local/go/bin
-    - cd test
-    - go mod init terratest
-    - go mod tidy
+    - cd ${TF_ROOT}/test
+    - go mod download
   script:
     - go test -v -timeout 10m
   needs:

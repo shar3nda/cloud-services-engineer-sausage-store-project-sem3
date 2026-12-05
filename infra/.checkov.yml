@@ -4,3 +4,6 @@ external-checks-dir:
   - ./custom_policies
 output: cli
 soft-fail: true
+quiet: true
+compact: true
+skip-download: true
