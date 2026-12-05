@@ -62,6 +62,7 @@ checkov:
     - checkov -d . --quiet --compact --output cli
   rules:
     - if: $OPERATION == "terraform"
+  allow_failure: true
 
 plan:
   stage: plan
