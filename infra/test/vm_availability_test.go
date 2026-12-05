@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"net"
+	"os"
 	"testing"
 	"time"
 
@@ -17,7 +18,7 @@ import (
 func TestVirtualMachineAvailability(t *testing.T) {
 	// Опции Terraform
 	terraformOptions := &terraform.Options{
-		TerraformDir: "..",
+		TerraformDir: os.Getenv("TF_ROOT"),
 	}
 
 	// Инициализация и применение Terraform
