@@ -3,4 +3,3 @@ skip-check:
 external-checks-dir:
   - ./custom_policies
 output: cli
-soft-fail: true

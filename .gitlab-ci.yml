@@ -55,7 +55,8 @@ checkov:
   script:
     - apk add --no-cache uv
     - export PATH="$PATH:$HOME/.local/bin"
-    - uv tool install checkov
+    - uv python install 3.14.10
+    - uv tool install checkov==3.4.14
     - checkov -d . --quiet --compact --output cli
   rules:
     - if: $OPERATION == "terraform"
@@ -70,7 +71,6 @@ plan:
       - ${TF_ROOT}/tfplan
   rules:
     - if: $OPERATION == "terraform"
-      when: manual
 
 apply:
   stage: apply
@@ -95,6 +95,7 @@ destroy:
   rules:
     - if: $OPERATION == "terraform"
       when: manual
+  needs: []
 
 # Сборка и пуш Docker-образов в DockerHub
 #build-and-push-images:
