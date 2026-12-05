@@ -51,12 +51,11 @@ stages:
 
 checkov:
   stage: checkov
-  extends: .tf-setup
+  image:
+    name: python:3.14.10-alpine
+    entrypoint: [""]
   script:
-    - apk add --no-cache uv
-    - export PATH="$PATH:$HOME/.local/bin"
-    - uv python install 3.14.10
-    - uv tool install checkov==3.4.14
+    - pip3 install checkov==3.4.14
     - checkov -d . --quiet --compact --output cli
   rules:
     - if: $OPERATION == "terraform"
