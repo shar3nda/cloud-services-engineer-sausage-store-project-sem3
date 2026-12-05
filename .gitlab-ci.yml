@@ -90,7 +90,9 @@ terratest:
   extends: .tf-setup
   before_script:
     - apk add --no-cache ca-certificates
-    - wget -qO /tmp/go.tar.gz "https://go.dev/dl/go1.27.3.linux-amd64.tar.gz"
+    - |
+      wget -qO /tmp/go.tar.gz --header "JOB-TOKEN: $CI_JOB_TOKEN" \
+        "$CI_API_V4_URL/projects/$CI_PROJECT_ID/packages/generic/go/1.27.3/go1.27.3.linux-amd64.tar.gz"
     - tar -C /usr/local -xzf /tmp/go.tar.gz
     - rm /tmp/go.tar.gz
     - export PATH=$PATH:/usr/local/go/bin
