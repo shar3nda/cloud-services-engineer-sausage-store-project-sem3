@@ -28,6 +28,7 @@ func TestVirtualMachineAvailability(t *testing.T) {
 	vmDevAddress := terraform.Output(t, terraformOptions, "vm_dev_address")
 	vmProdName := terraform.Output(t, terraformOptions, "vm_prod_name")
 	vmProdAddress := terraform.Output(t, terraformOptions, "vm_prod_address")
+	folderID := terraform.Output(t, terraformOptions, "folder_id")
 
 	// Проверка имен ВМ
 	assert.Equal(t, "vm-dev", vmDevName, "Dev VM name does not match")
@@ -49,7 +50,7 @@ func TestVirtualMachineAvailability(t *testing.T) {
 	// Проверка существования ВМ
 	computeService := yc.Compute().Instance()
 	instances, err := computeService.List(ctx, &compute.ListInstancesRequest{
-		FolderId: "***", // Укажите ваш Folder ID
+		FolderId: folderID,
 	})
 	if err != nil {
 		t.Fatalf("Failed to list instances: %v", err)
