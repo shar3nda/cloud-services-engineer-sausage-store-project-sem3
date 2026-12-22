@@ -105,6 +105,8 @@ terratest:
   dependencies:
     - apply
   allow_failure: false
+  rules:
+    - if: $OPERATION == "terraform"
 
 get-vm-ip:
   stage: get_vm_ip
