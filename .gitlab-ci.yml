@@ -5,7 +5,7 @@ variables:
     value: "terraform"
     options:
       - "terraform"
-      # - "ansible"
+      - "ansible"
       # - "k8s"
 stages:
   - checkov
@@ -13,7 +13,8 @@ stages:
   # - tests
   - apply
   - terratest
-  # - ansible_deploy
+  - get_vm_ip
+  - ansible_deploy
   - destroy
   # - build
   # - package
@@ -105,8 +106,36 @@ terratest:
     - apply
   allow_failure: false
 
-# Деплой ansible-playbook
-#ansible-deploy:
+get-vm-ip:
+  stage: get_vm_ip
+  extends: .tf-setup
+  script:
+    - echo "VM_DEV_IP=$(terraform output -raw vm_dev_address)" > vm.env
+  artifacts:
+    reports:
+      dotenv: infra/vm.env
+  rules:
+    - if: $OPERATION == "ansible"
+
+ansible-deploy:
+  stage: ansible_deploy
+  tags:
+    - docker
+  image:
+    name: alpine/ansible:2.22.1
+    entrypoint: [""]
+  variables:
+    ANSIBLE_CONFIG: "${CI_PROJECT_DIR}/ansible/ansible.cfg"
+  script:
+    - mkdir -p ~/.ssh
+    - echo "$VM_DEV_SSH_PRIVATE_KEY" | base64 -d > ~/.ssh/iac_dev
+    - chmod 600 ~/.ssh/iac_dev
+    - ansible-playbook ansible/vault-playbook.yml
+  rules:
+    - if: $OPERATION == "ansible"
+      when: manual
+  needs:
+    - get-vm-ip
 
 destroy:
   stage: destroy

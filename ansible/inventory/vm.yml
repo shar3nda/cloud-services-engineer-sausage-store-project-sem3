@@ -1,0 +1,5 @@
+all:
+  hosts:
+    vm_dev:
+      ansible_host: "{{ lookup('env', 'VM_DEV_IP') }}"
+      ansible_user: user

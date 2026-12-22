@@ -1,0 +1,19 @@
+- name: Install dependencies
+  ansible.builtin.apt:
+    name: python3-debian
+    update_cache: true
+
+- name: Add repo
+  ansible.builtin.deb822_repository:
+    name: docker
+    types: deb
+    uris: https://download.docker.com/linux/ubuntu
+    suites: "{{ ansible_distribution_release }}"
+    components: stable
+    architectures: amd64
+    signed_by: https://download.docker.com/linux/ubuntu/gpg
+
+- name: Install Docker packages
+  ansible.builtin.apt:
+    name: "{{ docker_packages }}"
+    update_cache: true
