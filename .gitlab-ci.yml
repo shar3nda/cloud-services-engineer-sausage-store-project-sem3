@@ -58,6 +58,7 @@ checkov:
     entrypoint: [""]
   script:
     - pip3 install checkov==3.4.14
+    - cd ${TF_ROOT}
     - checkov -d .
   rules:
     - if: $OPERATION == "terraform"
@@ -116,6 +117,7 @@ destroy:
     - if: $OPERATION == "terraform"
       when: manual
   needs: []
+  allow_failure: true
 
 # Сборка и пуш Docker-образов в DockerHub
 #build-and-push-images:
