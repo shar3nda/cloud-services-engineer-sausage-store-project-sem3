@@ -1,6 +1,8 @@
 - name: Install dependencies
   ansible.builtin.apt:
-    name: python3-debian
+    name:
+      - python3-debian  # for ansible.builtin.deb822_repository
+      - python3-requests  # for ansible.builtin.docker_container
     update_cache: true
 
 - name: Add repo

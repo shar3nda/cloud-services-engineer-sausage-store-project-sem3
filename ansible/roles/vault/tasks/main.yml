@@ -1,0 +1,12 @@
+- name: Install Vault container
+  ansible.builtin.docker_container:
+    name: vault
+    image: "hashicorp/vault:{{ vault_version }}"
+    state: started
+    restart_policy: unless-stopped
+    env:
+      VAULT_DEV_ROOT_TOKEN_ID: "{{ vault_root_token }}"
+    capabilities:
+      - IPC_LOCK
+    ports:
+      - "{{ vault_port }}:8200"

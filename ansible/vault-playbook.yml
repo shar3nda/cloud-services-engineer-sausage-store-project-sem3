@@ -2,4 +2,4 @@
   hosts: vm_dev
   roles:
     - docker
-    # - vault
+    - vault
