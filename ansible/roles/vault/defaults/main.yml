@@ -1,3 +1,3 @@
 vault_version: "2.2.3"
-vault_port: 8201
+vault_port: 8200
 vault_root_token: "{{ lookup('env', 'VAULT_DEV_ROOT_TOKEN_ID') }}"
