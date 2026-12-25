@@ -151,8 +151,6 @@ destroy:
 
 # Сборка и пуш Docker-образов в DockerHub
 build-and-push-images:
-  tags:
-    - docker
   stage: build-and-push-images
   before_script:
     - docker login -u $DOCKER_USER -p $DOCKER_PASSWORD
