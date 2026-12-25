@@ -153,11 +153,11 @@ destroy:
 build-and-push-images:
   stage: build-and-push-images
   before_script:
-    - docker login -u $DOCKER_USER -p $DOCKER_PASSWORD
+    - sudo docker login -u $DOCKER_USER -p $DOCKER_PASSWORD
   script:
-    - docker build --build-arg VERSION=$CI_COMMIT_SHA --push -t $DOCKER_USER/sausage-backend:latest ./backend/
-    - docker build --push -t $DOCKER_USER/sausage-frontend:latest ./frontend/
-    - docker build --push -t $DOCKER_USER/sausage-backend-report:latest ./backend-report/
+    - sudo docker build --build-arg VERSION=$CI_COMMIT_SHA --push -t $DOCKER_USER/sausage-backend:latest ./backend/
+    - sudo docker build --push -t $DOCKER_USER/sausage-frontend:latest ./frontend/
+    - sudo docker build --push -t $DOCKER_USER/sausage-backend-report:latest ./backend-report/
   rules:
     - if: $OPERATION == "k8s"
       when: always
