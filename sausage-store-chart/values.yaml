@@ -1,7 +1,7 @@
 global:
   imagePullPolicy: Always
   vault:
-    host: <your-vault-host-ip>
+    host: http://89.169.136.230:8200
     name: vault
     vaultToken: someToken
 
@@ -13,11 +13,11 @@ frontend:
   service:
     port: 80
   ingress:
-    host: <your-id-or-login>.2sem.students-projects.ru
+    host: s3182147.2sem.students-projects.ru
     path: /
     pathType: Prefix
   containerPort: 80
-  image: <your-dockerhub>/sausage-frontend:latest
+  image: johannkrupp/sausage-frontend:latest
   resources:
     requests:
       memory: "128Mi"
@@ -45,7 +45,7 @@ backend:
     rollingUpdate:
       maxUnavailable: 50%
       maxSurge: 20%
-  image: <your-dockerhub>/sausage-backend:latest
+  image: johannkrupp/sausage-backend:latest
   imagePullPolicy: Always
   resources:
     requests:
@@ -63,20 +63,6 @@ backend:
     periodSeconds: 30
     timeoutSeconds: 1
     failureThreshold: 6
-  vpa:
-    updatePolicy:
-      updateMode: "Auto"
-    resourcePolicy:
-      containerPolicies:
-        - containerName: "*"
-          minAllowed:
-            cpu: 0m
-            memory: 0Mi
-          maxAllowed:
-            cpu: 1
-            memory: 1Gi
-          controlledResources: ["cpu", "memory"]
-          controlledValues: RequestsAndLimits
 
 backend-report:
   replicas: 1
@@ -86,7 +72,7 @@ backend-report:
   env:
     port: 8080
     db: mongodb://reports:reportspassword@mongodb:27017/sausage-store
-  image: <your-dockerhub>/sausage-backend-report:latest
+  image: johannkrupp/sausage-backend-report:latest
   resources:
     requests:
       memory: "128Mi"
@@ -94,15 +80,6 @@ backend-report:
     limits:
       memory: "256Mi"
       cpu: "0.2"
-  minReplicas: 1
-  maxReplicas: 5
-  metrics:
-  - type: Resource
-    resource:
-      name: cpu
-      target:
-        type: Utilization
-        averageUtilization: 75
   containerPort: 8080
 
 
