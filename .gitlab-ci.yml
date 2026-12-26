@@ -152,12 +152,23 @@ destroy:
 # Сборка и пуш Docker-образов в DockerHub
 build-and-push-images:
   stage: build-and-push-images
+  tags:
+    - docker
+  image:
+    name: ghcr.io/osscontainertools/kaniko:v1.29.4-debug
+    entrypoint: [""]
+  parallel:
+    matrix:
+      - SERVICE: [backend, frontend, backend-report]
   before_script:
-    - docker login -u $DOCKER_USER -p $DOCKER_PASSWORD
+    - AUTH=$(printf '%s:%s' "$DOCKER_USER" "$DOCKER_PASSWORD" | base64 | tr -d '\n')
+    - mkdir -p /kaniko/.docker
+    - echo "{\"auths\":{\"https://index.docker.io/v1/\":{\"auth\":\"$AUTH\"}}}" > /kaniko/.docker/config.json
   script:
-    - docker build --build-arg VERSION=$CI_COMMIT_SHA --push -t $DOCKER_USER/sausage-backend:latest ./backend/
-    - docker build --push -t $DOCKER_USER/sausage-frontend:latest ./frontend/
-    - docker build --push -t $DOCKER_USER/sausage-backend-report:latest ./backend-report/
+    - /kaniko/executor
+      --context "$CI_PROJECT_DIR/$SERVICE"
+      --build-arg "VERSION=$CI_COMMIT_SHA"
+      --destination "$DOCKER_USER/sausage-$SERVICE:latest"
   rules:
     - if: $OPERATION == "k8s"
       when: always
