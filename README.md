@@ -2,6 +2,24 @@
 
 ![image](https://user-images.githubusercontent.com/9394918/121517767-69db8a80-c9f8-11eb-835a-e98ca07fd995.png)
 
+## Результаты работы
+
+[Ссылка на приложение](https://s3182147.2sem.students-projects.ru)
+
+[Пайплайн Terraform](https://cloud-services-engineer.gitlab.students-projects.ru/s3182147/sausage-store/-/pipelines/24796)
+
+[Пайплайн Ansible](https://cloud-services-engineer.gitlab.students-projects.ru/s3182147/sausage-store/-/pipelines/24797)
+
+[Пайплайн k8s](https://cloud-services-engineer.gitlab.students-projects.ru/s3182147/sausage-store/-/pipelines/24801)
+
+[Приложение в Argo CD](https://argocd.infra.students-projects.ru/applications/argocd/sausage-store-s3182147)
+
+[Инстанс vault](http://51.250.79.198:8200)
+
+## Примечания
+
+Контейнеры собираются через kaniko, тк на раннере пользователь не входит в докер группу
+
 
 ## Technologies used
 
