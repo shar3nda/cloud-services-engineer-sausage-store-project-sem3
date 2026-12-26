@@ -25,10 +25,20 @@ spec:
       labels:
         app: {{ .Release.Name }}-{{ .Chart.Name }}
     spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 101
+        runAsGroup: 101
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: {{ .Chart.Name }}
           image: {{ .Values.image }}
           imagePullPolicy: {{ .Values.global.imagePullPolicy }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
           resources:
 {{ toYaml .Values.resources | indent 12 }} 
           ports:
@@ -39,7 +49,11 @@ spec:
             mountPath: /etc/nginx/{{ .Values.nginxConf }}
             subPath: {{ .Values.nginxConf }}
             readOnly: true
+          - name: nginx-cache
+            mountPath: /var/cache/nginx
       volumes:
+        - name: nginx-cache
+          emptyDir: {}
         - name: {{ .Release.Name }}-{{ .Chart.Name }}-conf
           configMap:
             name: {{ .Release.Name }}-{{ .Chart.Name }}-conf
